@@ -123,6 +123,8 @@ Jetstream Queue - queuename
 
 Where message represents subjects and alias represents users. 
 
+15 1    * * *   root    systemctl restart nats
+
 # Go Programming Language
 
 Go is a product of google.  We choose go because of its tooling and open source direction.  Go cross-compiles for every know platform and architecture.  There are no pre-compiled libraries used by applications, everything is source code and therefore audit-able.  This creates an environment which you control. There are many more reasons supporting go, but these tick the big boxes.
