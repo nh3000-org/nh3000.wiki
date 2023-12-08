@@ -1,0 +1,30 @@
+Deployment Considerations
+ 
+Design Factors
+All deployment strategies require a compilation of the source code to the target platform. There are some scripts in the root source code directory for this process.
+
+The client is designed to be used as a Desktop, or Mobile application. There are many ways to deploy the client. Here are some scenarios:
+
+How Does The Client Work
+The client encapsulates the configuration settings. Data.go is used to store the settings for recall and use. This make distributing an application much easier. While you may decide to provision the application in a different way, especially if using the app stores.
+
+But for the purpose of discussion we will side load the app from a private source. IE our own private web site. This means we can include configuration data in the executable and deploy to the local file system from there.
+
+The application requires logging in to access the built in configuration data. The data is encrypted and written to a config.json file. Since this file is encrypted it is safe from prying eyes.
+
+After logging in the first time, it may be wise to change the default password and encrypt the settings again on the file system. You can review the password requirements on the settings tab. Also all configurations are editable on the Logon tab. This makes the application robust and changeable without re-deployment.
+
+The certificates are written to the file system while the application is open and deleted once the application is closed. Work is being done to eliminate this barrier. The password hash is written to the file system as needed.
+
+As a Desktop or Mobile Application
+Determine which desktop to support and make use of the provided tools, in the source code directory, they are:
+
+makeandroid.sh
+
+makeios.sh
+
+makewindows.sh
+
+makelinux.sh
+
+A great deal of setup is required to male these scripts work. Use your go compiler to generate a build on the base platform. of linux, windows or mac os. Rename the resulting binary and deploy to your server, usb or shared storage for deployment
