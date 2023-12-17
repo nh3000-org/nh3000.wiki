@@ -17,33 +17,37 @@ Edit ca-config.json
             "expiry": "262800h"
         },
         "profiles": {
-            "intermediate": {
+            "intermediate-ca": {
                 "expiry": "262800h",
                 "ca_constraint": {
                    "is_ca": true,
-                   "max_path_len":1
+                   "max_path_len":0
                 },
                 "usages": [
                     "digital signature",
                     "signing",
                     "key encipherment",
                     "cert sign",
-                    "crl sign"
+                    "crl sign",
+                    "server auth",
+                    "client auth"
                 ]
             },
             "server": {
-                "expiry": "43800h",
+                "expiry": "262800h",
                 "usages": [
                     "signing",
                     "key encipherment",
                     "client auth",
+                    "digital signing",
                     "server auth"
                 ]
             },
             "client": {
-                "expiry": "43800h",
+                "expiry": "262800h",
                 "usages": [
                     "signing",
+                    "digital signing",
                     "key encipherment",
                     "client auth"
                 ]
@@ -60,9 +64,11 @@ Edit server-csr.json
     {
 
     "hosts": [
-        "MYDNSDOMAIN",
-        "127,0,0,1",
-        "192.168.0.103"
+        "domain.com",
+        "nats://nats.domain.com",
+        "127.0.0.1",
+        "192.168.0.77",
+        "192.168.88.6"
     ],
     "key": {
         "algo": "rsa",
@@ -72,13 +78,14 @@ Edit server-csr.json
         {
             "C":  "US",
             "L":  "Crestview",
-            "O":  "New Horizons 3000",
+            "O":  "Domain",
             "OU": "nats",
             "ST": "Florida",
-	    "OU": "MYDNSDOMAIN"
+	    "OU": "nats.domain.com"
         }
     ]
     }
+
 
     `
 Edit client-csr.json
@@ -86,39 +93,33 @@ Edit client-csr.json
     `
     {
 
-    "hosts": [
-        "nats.newhorizons3000.org",
-        "127,0,0,1",
-        "192.168.0.103"
-    ],
-    "key": {
-        "algo": "rsa",
-        "size": 2048
-    },
-    "names": [
-        {
-            "C":  "US",
-            "L":  "Crestview",
-            "O":  "New Horizons 3000",
-            "OU": "nats",
-            "ST": "Florida",
-	    "OU": "MYDNSDOMAIN"
-        }
-    ]
+"hosts": [
+    "nats.domain.com",
+    "127,0,0,1",
+    "192.168.0.77",
+    "192.168.88.6"
+    
+],
+"key": {
+    "algo": "rsa",
+    "size": 2048
+},
+"names": [
+    {
+        "C":  "US",
+        "L":  "Crestview",
+        "O":  "Domain",
+        "OU": "nats",
+        "ST": "Florida",
+    "OU": "nats.domain.com"
     }
-
+]
+}
     `
 Generate all certificates using CFSSL.
 
     `
-    echo "root"
-    cfssl  genkey -initca ca-root-csr.json | cfssljson -bare ca-root
-    echo "sign"
-    cfssl gencert -ca ca-root.pem -ca-key ca-root-key.pem -config=ca-config.json -profile=server server-csr.json | cfssljson -bare server
-    cfssl gencert -ca ca-root.pem -ca-key ca-root-key.pem -config=ca-config.json -profile=client client-csr.json | cfssljson -bare client
-    openssl x509 -noout -text -in ca-root.pem
-    openssl x509 -noout -text -in server.pem
-    openssl x509 -noout -text -in client.pem
+
 
 `
 
