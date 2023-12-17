@@ -64,25 +64,25 @@ Edit ca-config.json
 
 Edit intermediate-ca.json
 
-`{
-  "CN": "Domain Intermediate CA",
-  "key": {
-    "algo": "rsa",
-    "size": 2048
-  },
-  "names": [
-    {
+    `{
+      "CN": "Domain Intermediate CA",
+      "key": {
+      "algo": "rsa",
+      "size": 2048
+      },
+      "names": [
+     {
       "C":  "US",
       "L":  "Crestview",
       "O":  "Domain",
       "OU": "Domain Intermediate CA",
       "ST": "FL"
-    }
-  ],
-  "ca": {
-    "expiry": "262800h"
-  }
-}`
+     }
+     ],
+     "ca": {
+        "expiry": "262800h"
+      }
+    }`
 
 Edit server-csr.json
 
