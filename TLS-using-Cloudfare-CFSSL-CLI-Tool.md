@@ -144,7 +144,8 @@ Edit client-csr.json
     `
 Generate all certificates using CFSSL.
 
-    `rm *.pem
+    `
+     rm *.pem
      echo "root "
      /opt/nats/ssl/cfssl  genkey -initca ca-root-csr.json | /opt/nats/ssl/cfssljson -bare ca-root
      echo "intermediate gen"
@@ -171,7 +172,8 @@ Generate all certificates using CFSSL.
      echo "server "
      #openssl x509 -noout -text -in server.pem
      echo "client "
-     #openssl x509 -noout -text -in client.pem`
+     #openssl x509 -noout -text -in client.pem
+     `
 
 Use the certificates on the server and client.
 
