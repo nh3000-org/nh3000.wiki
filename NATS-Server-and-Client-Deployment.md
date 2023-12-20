@@ -32,4 +32,9 @@ makewindows.sh
 
 makelinux.sh
 
-A great deal of setup is required to male these scripts work. Use your go compiler to generate a build on the base platform. of linux, windows or mac os. Rename the resulting binary and deploy to your server, usb or shared storage for deployment
+A great deal of setup is required to male these scripts work. Use your go compiler to generate a build on the base platform for Linux's, windows or mac.  Place to your server, USB or shared storage for deployment.
+
+## Setup a NATS Server
+
+This can be a public or private server.  The only difference is if the server is exposed to the public internet.  In our example, the server is public and accessed through DNS. We have multiple Ethernet connections, one is only on the private network, and the other is exposed to the public.
+
