@@ -12,7 +12,7 @@ Setup NATS server and client authentication using self signed certificate.
 
 First setup the Certificate Authority for signing the server and client requests.
 
-Edit ca-config.json
+## Edit ca-config.json
 
     `
     {
@@ -62,7 +62,7 @@ Edit ca-config.json
 
     `
 
-Edit intermediate-ca.json
+## Edit intermediate-ca.json
 
     `{
       "CN": "Domain Intermediate CA",
@@ -114,7 +114,7 @@ Edit server-csr.json
 
 
     `
-Edit client-csr.json
+## Edit client-csr.json
 
     `
     {
@@ -142,7 +142,8 @@ Edit client-csr.json
     ]
     }
     `
-Generate all certificates using CFSSL.
+
+## Generate all certificates using CFSSL.
 
     `
      rm *.pem
@@ -177,7 +178,7 @@ Generate all certificates using CFSSL.
 
 Use the certificates on the server and client.
 
-Update source code package nhauth with ca-root.pem, client.pem and client-key, take that line endings in the pem's are literals like "\n" 
+### Update source code package nhauth with ca-root.pem, client.pem and client-key, take that line endings in the pem's are literals like "\n" 
 
 
 
