@@ -1,11 +1,12 @@
-Deployment Considerations
+## Deployment Considerations
  
 Design Factors
 All deployment strategies require a compilation of the source code to the target platform. There are some scripts in the root source code directory for this process.
 
 The client is designed to be used as a Desktop, or Mobile application. There are many ways to deploy the client. Here are some scenarios:
 
-How Does The Client Work
+## How Does The Client Work
+
 The client encapsulates the configuration settings. Data.go is used to store the settings for recall and use. This make distributing an application much easier. While you may decide to provision the application in a different way, especially if using the app stores.
 
 But for the purpose of discussion we will side load the app from a private source. IE our own private web site. This means we can include configuration data in the executable and deploy to the local file system from there.
@@ -16,7 +17,8 @@ After logging in the first time, it may be wise to change the default password a
 
 The certificates are written to the file system while the application is open and deleted once the application is closed. Work is being done to eliminate this barrier. The password hash is written to the file system as needed.
 
-As a Desktop or Mobile Application
+## As a Desktop or Mobile Application
+
 Determine which desktop to support and make use of the provided tools, in the source code directory, they are:
 
 makeandroid.sh
