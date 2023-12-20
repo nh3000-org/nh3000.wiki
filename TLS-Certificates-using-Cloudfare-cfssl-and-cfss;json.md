@@ -177,5 +177,7 @@ Generate all certificates using CFSSL.
 
 Use the certificates on the server and client.
 
+Update source code package nhauth with ca-root.pem, client.pem and client-key, take that line endings in the pem's are literals like "\n" 
+
 
 
