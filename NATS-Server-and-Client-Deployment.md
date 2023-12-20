@@ -10,7 +10,7 @@ The client is designed to be used as a Desktop, or Mobile application. There are
 
 ## How Does The Client Work
 
-The client encapsulates the configuration settings. Data.go is used to store the settings for recall and use. This make distributing an application much easier. While you may decide to provision the application in a different way, especially if using the app stores.
+The client encapsulates the configuration settings. File nhauth.go is used to store the settings for recall and use. This make distributing an application much easier. While you may decide to provision the application in a different way, especially if using the app stores.
 
 But for the purpose of discussion we will side load the app from a private source. IE our own private web site. This means we can include configuration data in the executable and deploy to the local file system from there.
 
