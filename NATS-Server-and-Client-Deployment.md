@@ -1,9 +1,12 @@
 ## Deployment Considerations
  
-Design Factors
-All deployment strategies require a compilation of the source code to the target platform. There are some scripts in the root source code directory for this process.
+All deployment strategies require a compilation of the source code for the target platform. There are some scripts in the root source code directory for this process.
 
 The client is designed to be used as a Desktop, or Mobile application. There are many ways to deploy the client. Here are some scenarios:
+
+1.  Setup a simple we server that provides a download link to the applications.
+2.  Distribute a USB drive with the applications.
+3.  Provide setup services in a private controlled environment.
 
 ## How Does The Client Work
 
