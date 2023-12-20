@@ -16,9 +16,9 @@ But for the purpose of discussion we will side load the app from a private sourc
 
 The application requires logging in to access the built in configuration data. The data is encrypted and written to a config.json file. Since this file is encrypted it is safe from prying eyes.
 
-After logging in the first time, it may be wise to change the default password and encrypt the settings again on the file system. You can review the password requirements on the settings tab. Also all configurations are editable on the Logon tab. This makes the application robust and changeable without re-deployment.
+After logging in the first time using the default password of "123456", it may be wise to change the default password and encrypt the settings again on the file system. You can review the password requirements on the settings tab. Also all configurations are editable on the Logon tab. This makes the application robust and changeable without re-deployment.
 
-The certificates are written to the file system while the application is open and deleted once the application is closed. Work is being done to eliminate this barrier. The password hash is written to the file system as needed.
+The certificates are written to the file config.json.  This file's contents are encrypted with the logon password hash and build in  The password hash is written to the file system as needed.
 
 ## As a Desktop or Mobile Application
 
