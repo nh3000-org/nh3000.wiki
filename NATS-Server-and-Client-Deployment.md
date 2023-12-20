@@ -32,9 +32,17 @@ makewindows.sh
 
 makelinux.sh
 
-A great deal of setup is required to male these scripts work. Use your go compiler to generate a build on the base platform for Linux's, windows or mac.  Place to your server, USB or shared storage for deployment.
+A great deal of setup is required to male these scripts work for android or mac, please refer to the platform documentation for additional setup requirements. Use your go compiler to generate a build on the base platform for Linux's, windows or mac.  Place on your server, USB or shared storage for deployment.
 
 ## Setup a NATS Server
 
-This can be a public or private server.  The only difference is if the server is exposed to the public internet.  In our example, the server is public and accessed through DNS. We have multiple Ethernet connections, one is only on the private network, and the other is exposed to the public.
+This can be a public or private server.  The only difference is if the server is exposed to the public internet.  In our example, the server is public and accessed through DNS. We have multiple Ethernet connections, one is only on the private network, and the other is exposed to the public.  This setups a single node of NATS, multiple nodes are very easy to setup once a single node is working.
+
+First Ethernet - exposes server to a private network.
+
+Second Ethernet exposes server to public network.
+
+Third network is localhost.
+
+These networks define how the server talks to clients.
 
