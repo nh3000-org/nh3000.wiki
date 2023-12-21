@@ -4,7 +4,7 @@ All deployment strategies require a compilation of the source code for the targe
 
 The client is designed to be used as a Desktop, or Mobile application. There are many ways to deploy the client. Here are some scenarios:
 
-1.  Setup a simple we server that provides a download link to the applications.
+1.  Setup a simple web server that provides a download link to the applications.
 2.  Distribute a USB drive with the applications.
 3.  Provide setup services in a private controlled environment.
 
@@ -12,7 +12,9 @@ The client is designed to be used as a Desktop, or Mobile application. There are
 
 The client encapsulates the configuration settings. File nhauth.go is used to store the authentication settings and nhpref.go for most other server related settings for recall and use. This make distributing an application much easier. While you may decide to provision the application in a different way, especially if using the app stores.  Our demo applications have the settings encoded to use our test server. 
 
-But for the purpose of discussion we will side load the app from a private source. IE our own private web site. This means we can include configuration data in the executable and deploy to the local file system from there.
+Interestingly enough, LoRa can be used for your network, however the NATS server must be public to the LoRa network.  This is way beyond the scope of this document.
+
+We will side load the app from a private source. IE our own private web site. We would not want the app listed in any app store, it is for very specialized private communications.
 
 The application requires logging in to access the built in configuration data. The data is encrypted and written to a config.json file. Since this file is encrypted it is safe from prying eyes.
 
