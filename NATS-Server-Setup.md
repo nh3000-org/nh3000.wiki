@@ -72,8 +72,52 @@ Your need both binaries, rename these binaries for ease of use.
 Create the configuration files.
 
 Edit ca-config.json
-
-cat ca-c
+`
+{
+    "signing": {
+        "default": {
+            "expiry": "262800h"
+        },
+        "profiles": {
+            "intermediate-ca": {
+                "expiry": "262800h",
+                "ca_constraint": {
+                   "is_ca": true,
+                   "max_path_len":0
+                },
+                "usages": [
+                    "digital signature",
+                    "signing",
+                    "key encipherment",
+                    "cert sign",
+                    "crl sign",
+                    "server auth",
+                    "client auth"
+                ]
+            },
+            "server": {
+                "expiry": "262800h",
+                "usages": [
+                    "signing",
+                    "key encipherment",
+                    "client auth",
+                    "digital signing",
+                    "server auth"
+                ]
+            },
+            "client": {
+                "expiry": "262800h",
+                "usages": [
+                    "signing",
+                    "digital signing",
+                    "key encipherment",
+                    "client auth"
+                ]
+            }
+        }
+    }
+}
+`
 
 # Create a NATS Server Instance
 
