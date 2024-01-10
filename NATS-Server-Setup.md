@@ -56,5 +56,75 @@ Compile and install the client.
 `go build nats.go`
 `cp nats.go /usr/bin`
 
+# Create the Encryption Keys
+
+We use Cloudfare SSL to create the keys which will be used across the platform for TLS and encryption
+
+`cd /opt/nats/ssl`
+`curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssl_1.6.4_linux_amd64 `
+`curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssljson_1.6.4_linux_amd64`
+
+Your need both binaries, rename these binaries for ease of use.
+
+Create the configuration files.
+
+Edit ca-config.json
+
+cat ca-c
+
+# Create a NATS Server Instance
+
+`cd /opt/nats/`
+`nano nats.conf`
+
+Edit the nats.conf 
+
+`port: 4222`
+`#debug: true`
+`http_port: 8222`
+`#trace: true`
+`#trace_verbose: true`
+
+`tls: {`
+  `insecure: true`
+  `cert_file: "/opt/nats/ssl/server.pem"`
+  `key_file: "/opt/nats/ssl/server-key.pem"`
+  `ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"`
+`}`
+
+`jetstream: {`
+    `store_dir: "/opt/nats/"`
+    `max_mem_store: 1G`
+    `max_file_store: 1G`
+
+`}`
+
+
+`authorization {`
+  `natsoperator = {`
+   `publish = ">"`
+   `subscribe = ">"`
+  `}`
+
+  `users = [`
+    `{ user: "natsadmin",  password: "PASSWORD"},`
+    `{ user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    `
+    `{ user: "BIGPASSWORD@newhorizons3000.org"}`
+  `]`
+`}`
+
+`accounts: {`
+ `SYS: {users: [`
+            `{ user: "myadmin", password: "PASSWORD" }`
+        `]`
+    `},`
+`}`
+`system_account: SYS`
+
+
+
+
+
+
 
 
