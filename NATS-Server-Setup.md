@@ -33,6 +33,7 @@ Choose to either download or build the binaries.
 The binaries are here [NATS Download](https://nats.io/download/).  The examples are for amd64 architecture.
 
 `cd /opt/nats/bin`
+
 `curl  https://github.com/nats-io/nats-server/releases/download/v2.10.7/nats-server-v2.10.7-linux-386.zip`
 
 Extract the files to the bin directory.  We rename the binary for convenience purposes to nats-server.
@@ -53,11 +54,9 @@ Use git to download the source.
 
 Compile and install the client.
 
-`
-go build nats.go
+`go build nats.go
 
-cp nats.go /usr/bin
-`
+cp nats.go /usr/bin`
 
 # Create the Encryption Keys
 
