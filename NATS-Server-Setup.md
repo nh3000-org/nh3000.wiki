@@ -169,6 +169,7 @@ Edit ca-config.json
 cd /opt/nats/
 
 nano nats.conf
+
 `
 
 Edit the nats.conf 
@@ -205,7 +206,6 @@ jetstream: {
     max_file_store: 1G
 
 }
-
 
 authorization {
 
