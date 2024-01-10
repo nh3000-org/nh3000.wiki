@@ -160,58 +160,88 @@ Edit ca-config.json
     }
 
 }
+
 `
 
 # Create a NATS Server Instance
 
-`cd /opt/nats/`
-`nano nats.conf`
+`
+cd /opt/nats/
+
+nano nats.conf
+`
 
 Edit the nats.conf 
 
-`port: 4222`
-`#debug: true`
-`http_port: 8222`
-`#trace: true`
-`#trace_verbose: true`
+`
+port: 4222
 
-`tls: {`
-  `insecure: true`
-  `cert_file: "/opt/nats/ssl/server.pem"`
-  `key_file: "/opt/nats/ssl/server-key.pem"`
-  `ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"`
-`}`
+#debug: true
 
-`jetstream: {`
-    `store_dir: "/opt/nats/"`
-    `max_mem_store: 1G`
-    `max_file_store: 1G`
+http_port: 8222
 
-`}`
+#trace: true
 
+#trace_verbose: true
 
-`authorization {`
-  `natsoperator = {`
-   `publish = ">"`
-   `subscribe = ">"`
-  `}`
+tls: {
 
-  `users = [`
-    `{ user: "natsadmin",  password: "PASSWORD"},`
-    `{ user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    `
-    `{ user: "BIGPASSWORD@newhorizons3000.org"}`
-  `]`
-`}`
+  insecure: true
 
-`accounts: {`
- `SYS: {users: [`
-            `{ user: "myadmin", password: "PASSWORD" }`
-        `]`
-    `},`
-`}`
-`system_account: SYS`
+  cert_file: "/opt/nats/ssl/server.pem"
+
+  key_file: "/opt/nats/ssl/server-key.pem"
+
+  ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"
+
+}
+
+jetstream: {
+    
+    store_dir: "/opt/nats/"
+
+    max_mem_store: 1G
+
+    max_file_store: 1G
+
+}
 
 
+authorization {
+
+   natsoperator = {
+
+   publish = ">"
+
+   subscribe = ">"
+
+  }
+
+  users = [
+
+    { user: "natsadmin",  password: "PASSWORD"},
+
+    { user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    
+
+    { user: "BIGPASSWORD@newhorizons3000.org"}
+
+  ]
+
+}
+
+accounts: {
+
+ SYS: {users: [
+
+            { user: "myadmin", password: "PASSWORD" }
+
+        ]
+    },
+}
+
+system_account: SYS
+
+`
 
 
 
