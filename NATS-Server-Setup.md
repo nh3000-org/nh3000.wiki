@@ -6,8 +6,9 @@ We use the go language for our base language.  Follow go installation instructio
 
 Test your go installation by executing `go version`
 
+# Setup Directories 
 
-# Setup Directories
+You can server NATS from any popular cloud provider, your network, even a consumer network.
 
 ## /opt/nats
 
@@ -25,9 +26,35 @@ Directory to hold persistence objects.
 
 Directory for SSL certificate generation and storage.
 
-# Get NATS Binaries
+# Get NATS Binaries Platform Specific
 
-Choose to either download or build the binaries.  
+Choose to either download or build the binaries.
+
+The binaries are here [NATS Download](https://nats.io/download/).  The examples are for amd64 architecture.
+
+`cd /opt/nats/bin`
+`curl  https://github.com/nats-io/nats-server/releases/download/v2.10.7/nats-server-v2.10.7-linux-386.zip`
+
+Extract the files to the bin directory.  We rename the binary for convenience purposes to nats-server.
+
+It is a good idea to also download a client for testing the nats configuration but is optional.
+
+Here are the client sources [NATS Client Sources](https://nats.io/download/). This will require a working go environment. Compiling the go client is optional and used for testing the nats server.
+
+For example we use:
+
+`/home/USER/go/github.com`
+
+As a basis for all things go source code.
+
+Use git to download the source.
+
+`git clone https://github.com/nats-io/nats.go.git`
+
+Compile and install the client.
+
+`go build nats.go`
+`cp nats.go /usr/bin`
 
 
 
