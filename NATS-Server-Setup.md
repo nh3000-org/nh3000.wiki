@@ -168,41 +168,40 @@ Edit ca-config.json
 
 # Create a NATS Server Instance
 
-`
+   `
+    cd /opt/nats/
 
-cd /opt/nats/
+    nano nats.conf
 
-nano nats.conf
-
-`
+   `
 
 Edit the nats.conf 
 
-`
+    `
 
-port: 4222
+    port: 4222
 
-#debug: true
+    #debug: true
 
-http_port: 8222
+    http_port: 8222
 
-#trace: true
+    #trace: true
 
-#trace_verbose: true
+    #trace_verbose: true
 
-tls: {
+    tls: {
 
-  insecure: true
+     insecure: true
 
-  cert_file: "/opt/nats/ssl/server.pem"
+     cert_file: "/opt/nats/ssl/server.pem"
 
-  key_file: "/opt/nats/ssl/server-key.pem"
+      key_file: "/opt/nats/ssl/server-key.pem"
 
-  ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"
+      ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"
 
-}
+    }
 
-jetstream: {
+    jetstream: {
     
     store_dir: "/opt/nats/"
 
@@ -210,43 +209,43 @@ jetstream: {
 
     max_file_store: 1G
 
-}
+    }
 
 authorization {
 
-   natsoperator = {
+       natsoperator = {
 
-   publish = ">"
+       publish = ">"
 
-   subscribe = ">"
+       subscribe = ">"
 
-  }
+      }
 
-  users = [
+       users = [
 
-    { user: "natsadmin",  password: "PASSWORD"},
+        { user: "natsadmin",  password: "PASSWORD"},
 
-    { user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    
+        { user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    
 
-    { user: "BIGPASSWORD@newhorizons3000.org"}
+        { user: "BIGPASSWORD@newhorizons3000.org"}
 
-  ]
+      ]
 
-}
+    }
 
-accounts: {
+    accounts: {
 
- SYS: {users: [
+     SYS: {users: [
 
             { user: "myadmin", password: "PASSWORD" }
 
         ]
     },
-}
+    }
 
-system_account: SYS
+    system_account: SYS
 
-`
+    `
 
 
 
