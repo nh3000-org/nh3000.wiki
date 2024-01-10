@@ -53,16 +53,19 @@ Use git to download the source.
 
 Compile and install the client.
 
-`go build nats.go`
-`cp nats.go /usr/bin`
+`go build nats.go
+
+cp nats.go /usr/bin`
 
 # Create the Encryption Keys
 
 We use Cloudfare SSL to create the keys which will be used across the platform for TLS and encryption
 
-`cd /opt/nats/ssl`
-`curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssl_1.6.4_linux_amd64 `
-`curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssljson_1.6.4_linux_amd64`
+`cd /opt/nats/ssl
+
+curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssl_1.6.4_linux_amd64 
+
+curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssljson_1.6.4_linux_amd64`
 
 Your need both binaries, rename these binaries for ease of use.
 
