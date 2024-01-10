@@ -80,7 +80,6 @@ Create the configuration files.
 Edit ca-config.json
 
 `{
-
     "signing": {
 
         "default": {
@@ -164,7 +163,6 @@ Edit ca-config.json
         }
 
     }
-
 }`
 
 # Create a NATS Server Instance
