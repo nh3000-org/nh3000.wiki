@@ -54,9 +54,12 @@ Use git to download the source.
 
 Compile and install the client.
 
-`go build nats.go
+`
+go build nats.go
 
-cp nats.go /usr/bin`
+cp nats.go /usr/bin
+
+`
 
 # Create the Encryption Keys
 
