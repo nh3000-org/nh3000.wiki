@@ -73,6 +73,7 @@ Create the configuration files.
 
 Edit ca-config.json
 `
+
 {
 
     "signing": {
@@ -166,6 +167,7 @@ Edit ca-config.json
 # Create a NATS Server Instance
 
 `
+
 cd /opt/nats/
 
 nano nats.conf
@@ -175,6 +177,7 @@ nano nats.conf
 Edit the nats.conf 
 
 `
+
 port: 4222
 
 #debug: true
