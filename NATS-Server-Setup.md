@@ -316,8 +316,34 @@ Edit the nats.conf
     }
     system_account: SYS
 
+## Edit startnats.sh
 
+    #!/bin/sh
+    /opt/nats/bin/nats-server --trace -c /opt/nats/nats.conf
 
+Make startnats.sh executable and run it.
+
+A nats server should run with messages on the console.  If things are not working use the debug and trace options in nats.conf. These options are commented out by default as a busy server can spo0l a lot of files
+
+## Edit nats.service in /etc/systemd/system.
+
+    [Unit]
+    Description=NH3000 NATS Cloud Messaging
+    [Service]
+    Type=Simple
+    ExecStart=/opt/nats/startnats.sh
+    [Install]
+    WantedBy=multi-user.target
+
+Run
+
+    systemctl enable nats.service
+    systemctl start nats.service
+    systemctl status nats.service
+
+A nats server is running using your self signed certificate answering on nats://nats.MYDOMAIN:4222
+
+Test this with the natscli
 
 
 
