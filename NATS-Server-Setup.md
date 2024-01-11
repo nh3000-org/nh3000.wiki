@@ -76,7 +76,7 @@ Your need both binaries, rename these binaries for ease of use.
 
 Create the configuration files.
 
-Edit ca-config.json
+## Edit ca-config.json
 
  
     {
@@ -167,8 +167,7 @@ Edit ca-config.json
 
      }
 
-Edit nano ca-root-csr.json
-
+## Edit ca-root-csr.json
 
     {
     "CN": "nats.MYDOMAIN",
@@ -196,16 +195,14 @@ Edit nano ca-root-csr.json
     ]
     }
 
-Edit client-csr.json
+## Edit client-csr.json
 
     {
-
     "hosts": [
     "nats.newhorizons3000.org",
     "127.0.0.1",
-    "192.168.0.5",
-    "192.168.88.232"
-    
+    "192.168.0.100",
+    "192.168.88.100"
     ],
     "key": {
     "algo": "rsa",
@@ -223,7 +220,7 @@ Edit client-csr.json
     ]
     }
 
-Edit intermediate-ca.json
+## Edit intermediate-ca.json
 
     {
     "CN": "MYCOMPANYNAME CA",
@@ -237,13 +234,82 @@ Edit intermediate-ca.json
       "L":  "MYCITY",
       "O":  "MYCOMPANYNAME",
       "OU": "MYCOMPANYNAME CA",
-      "ST": "FMYSTATE"
+      "ST": "MYSTATE"
     }
     ],
     "ca": {
     "expiry": "262800h"
     }
    }
+
+## Edit server-csr.json
+
+    {
+
+    "hosts": [
+        "nats.MYDOMAIN",
+        "nats://nats.MYDOMAIN",
+        "127.0.0.1",
+        "192.168.0.100",
+        "192.168.88.100"
+    ],
+    "key": {
+        "algo": "rsa",
+        "size": 2048
+    },
+    "names": [
+        {
+            "C":  "MYCOUNTRY",
+            "L":  "MYCITY",
+            "O":  "MYCOMPANYNAME",
+            "OU": "nats",
+            "ST": "MYSTATE",
+	    "OU": "nats.MYDOMAIN"
+        }
+    ]
+    }
+
+## Generate the Certificates
+
+## Edit gencert.sh
+
+
+    rm *.pem
+    echo "root "
+    /opt/nats/ssl/cfssl  genkey -initca ca-root-csr.json | /opt/nats/ssl/cfssljson -bare nh3000-ca-root
+    mkdir /usr/share/ca-certificates/nh3000
+    openssl x509 -outform der -in nh3000-ca-root.pem -out nh3000-ca-root.crt
+    cp nh3000-ca-root.crt /usr/share/ca-certificates/nh3000
+    nano /etc/ca-certificates.conf
+    update-ca-certificates
+    echo "intermediate gen"
+    /opt/nats/ssl/cfssl gencert -initca intermediate-ca.json | /opt/nats/ssl/cfssljson -bare intermediate-ca
+    echo "intermediate sign"
+    /opt/nats/ssl/cfssl sign -ca nh3000-ca-root.pem -ca-key nh3000-ca-root-key.pem -config ca-config.json -profile intermediate-ca 
+      intermediate-ca.csr | /opt/nats/ssl/cfssljson -bare intermediate-ca
+
+    echo "generate server"
+    /opt/nats/ssl/cfssl gencert -ca nh3000-ca-root.pem -ca-key nh3000-ca-root-key.pem -config=ca-config.json -profile=server server-csr.json 
+       | /opt/nats/ssl/cfssljson -bare server
+    echo "generate client"
+    /opt/nats/ssl/cfssl gencert -ca nh3000-ca-root.pem -ca-key nh3000-ca-root-key.pem -config=ca-config.json -profile=client client-csr.json 
+      | /opt/nats/ssl/cfssljson -bare client
+    echo "sign server"
+    /opt/nats/ssl/cfssl sign -ca ca-root.pem -ca-key ca-root-key.pem -config ca-config.json -profile intermediate_ca intermediate_ca.csr | 
+    /opt/nats/ssl/cfssljson -bare intermediate_ca
+    /opt/nats/ssl/cfssl sign -ca nh3000-ca-root.pem -ca-key nh3000-ca-root-key.pem -config ca-config.json -profile server server.csr | 
+    /opt/nats/ssl/cfssljson -bare server
+    echo "sign client"
+    /opt/nats/ssl/cfssl sign -ca nh3000-ca-root.pem -ca-key nh3000-ca-root-key.pem -config ca-config.json -profile client client.csr | 
+    /opt/nats/ssl/cfssljson -bare client
+    echo "caroot "
+    openssl x509 -noout -text -in ca-root.pem
+    echo "intermediate "
+    openssl x509 -noout -text -in intermediate_ca.pem
+    echo "server "
+    openssl x509 -noout -text -in server.pem
+    echo "client "
+    openssl x509 -noout -text -in client.pem
 
 
 # Create a NATS Server Instance
