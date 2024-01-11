@@ -167,6 +167,84 @@ Edit ca-config.json
 
      }
 
+Edit nano ca-root-csr.json
+
+
+    {
+    "CN": "nats.MYDOMAIN",
+    "hosts": [
+        "MYDOMAIN",
+        "www.MYDOMAIN",
+        "https://www.MYDOMAIN",
+        "nats://nats.MYDOMAIN",
+        "192.168.0.1100",
+        "192.168.88.100",
+        "127.0.0.1"
+    ],
+    "key": {
+        "algo": "rsa",
+        "size": 2048
+    },
+    "names": [
+        {
+            "C":  "MYCOUNTRY",
+            "L":  "MYCITY",
+            "O":  "MYCOMPANYNAME",
+            "OU": "WWW",
+            "ST": "MYSTATE"
+        }
+    ]
+    }
+
+Edit client-csr.json
+
+    {
+
+    "hosts": [
+    "nats.newhorizons3000.org",
+    "127.0.0.1",
+    "192.168.0.5",
+    "192.168.88.232"
+    
+    ],
+    "key": {
+    "algo": "rsa",
+    "size": 2048
+    },
+    "names": [
+    {
+        "C":  "MYCOUNTRY",
+        "L":  "MYSTATE",
+        "O":  "MYCOMPANY",
+        "OU": "nats",
+        "ST": "MYSTATE",
+        "OU": "nats.MYDOMAIN"
+    }
+    ]
+    }
+
+Edit intermediate-ca.json
+
+    {
+    "CN": "MYCOMPANYNAME CA",
+    "key": {
+    "algo": "rsa",
+    "size": 2048
+    },
+    "names": [
+    {
+      "C":  "MYCOUNTRY",
+      "L":  "MYCITY",
+      "O":  "MYCOMPANYNAME",
+      "OU": "MYCOMPANYNAME CA",
+      "ST": "FMYSTATE"
+    }
+    ],
+    "ca": {
+    "expiry": "262800h"
+    }
+   }
+
 
 # Create a NATS Server Instance
 
