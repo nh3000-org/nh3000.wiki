@@ -1,23 +1,56 @@
 To obtain a high level of privacy it is recommended that the client be recompiled using your encryption keys created during NATS Server Setup.
 
+We use the go language for our base language.  Follow go installation instructions for your platform here. It is possible that this will be done once for the server (If you are compiling the NATS server) and once for the client that will compile the NH3000 binaries or other needed binaries.
+
+[GO LANGUAGE INSTALL](https://go.dev/doc/install)
+
+Test your go installation by executing `go version`
+
+
+  
 # Create Environment
+
+Create a project file to hold the  [NH3000 Source Code](https://github.com/nh3000-org/nh3000)
 
     mkdir /home/MYUSER/go
     cd go
     mkdir src
     cd src
     mkdir github.com
-    mkdir MYPROJECTNAME
-    cd MYPROJECTNAME
     git clone https://github.com/nh3000-org/nh3000.git
 
+A project nh3000 is created in your source code directory for github.
+
+    cd nh3000
+
+Setup dependencies
+
+    go mod init
+    go mod tidy
+
+We use the cmd pattern for go developemnt.
+
+    cd cmd
+
+There are 3 directories here for the functions this source code provides, they are:
+
+* file - File Encrypter/Decrypter
+* gui - Windows, Linux Mac, Android and IOS User Interface
+* log - Log file examiner for monitoring log files
 
 
-We use the go language for our base language.  Follow go installation instructions for your platform here. It is possible that this will be done once for the server (If you are compiling the NATS server) and once for the client that will compile the NH3000 binaries or other needed binaries.
 
-[GO LANGUAGE INSTALL](https://go.dev/doc/install)
+Run the gui
 
-Test your go installation by executing `go version`
+cd gui
+
+go run nhgui.go
+
+There will probable be some dependencies that 
+
+
+
+
 
 
 
