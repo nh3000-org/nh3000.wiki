@@ -80,91 +80,48 @@ Create the configuration files.
 
  
     {
-
     "signing": {
-
         "default": {
-
             "expiry": "262800h"
-
         },
-
         "profiles": {
-
             "intermediate-ca": {
-
                 "expiry": "262800h",
-
                 "ca_constraint": {
-
                    "is_ca": true,
-
                    "max_path_len":0
-
                 },
-
                 "usages": [
-
                   `  "digital signature",
-
                     "signing",
-
                     "key encipherment",
-
                     "cert sign",
-
                     "crl sign",
-
                     "server auth",
-
                     "client auth"
-
                 ]
-
             }},
-
             "server": {
-
                 "expiry": "262800h",
-
                 "usages": [
-
                     "signing",
-
                     "key encipherment",
-
                     "client auth",
-
                     "digital signing",
-
                     "server auth"
-
                 ]
-
             },
-
             "client": {
-
                 "expiry": "262800h",
-
                 "usages": [
-
                     "signing",
-
                     "digital signing",
-
                     "key encipherment",
-
                     "client auth"
-
                ]
-
             }
-
         }
-
      }
-
      }
 
 ## Edit ca-root-csr.json
@@ -311,9 +268,9 @@ Create the configuration files.
     echo "client "
     openssl x509 -noout -text -in client.pem
 
+Make the gencert.sh executable and run.  The certificates are stored in the /opt/nats/ssl directory for use in the nats.conf file.
 
 # Create a NATS Server Instance
-
 
 cd /opt/nats/
 
@@ -325,69 +282,38 @@ Edit the nats.conf
 
 
     port: 4222
-
     #debug: true
-
     http_port: 8222
-
     #trace: true
-
     #trace_verbose: true
-
     tls: {
-
      insecure: true
-
      cert_file: "/opt/nats/ssl/server.pem"
-
-      key_file: "/opt/nats/ssl/server-key.pem"
-
-      ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"
-
+     key_file: "/opt/nats/ssl/server-key.pem"
+     ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"
     }
-
     jetstream: {
-    
     store_dir: "/opt/nats/"
-
     max_mem_store: 1G
-
     max_file_store: 1G
-
     }
-
     authorization {
-
        natsoperator = {
-
        publish = ">"
-
        subscribe = ">"
-
       }
-
        users = [
-
         { user: "natsadmin",  password: "PASSWORD"},
-
         { user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    
-
         { user: "BIGPASSWORD@newhorizons3000.org"}
-
       ]
-
     }
-
     accounts: {
-
      SYS: {users: [
-
             { user: "myadmin", password: "PASSWORD" }
-
         ]
     },
     }
-
     system_account: SYS
 
 
