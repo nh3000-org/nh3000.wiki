@@ -32,9 +32,9 @@ Choose to either download or build the binaries.
 
 The binaries are here [NATS Download](https://nats.io/download/).  The examples are for amd64 architecture.
 
-    `cd /opt/nats/bin`
+cd /opt/nats/bin
 
-    `curl  https://github.com/nats-io/nats-server/releases/download/v2.10.7/nats-server-v2.10.7-linux-386.zip`
+curl  https://github.com/nats-io/nats-server/releases/download/v2.10.7/nats-server-v2.10.7-linux-386.zip
 
 Extract the files to the bin directory.  We rename the binary for convenience purposes to nats-server.
 
@@ -44,34 +44,33 @@ Here are the client sources [NATS Client Sources](https://nats.io/download/). Th
 
 For example we use:
 
-    `/home/USER/go/github.com`
+/home/USER/go/github.com
 
 As a basis for all things go source code.
 
 Use git to download the source.
 
-    `git clone https://github.com/nats-io/nats.go.git`
+git clone https://github.com/nats-io/nats.go.git
 
 Compile and install the client.
 
-    `   
-    go build nats.go
+  
+go build nats.go
 
-    cp nats.go /usr/bin
+cp nats.go /usr/bin
 
-    `
+
 
 # Create the Encryption Keys
 
 We use Cloudfare SSL to create the keys which will be used across the platform for TLS and encryption
 
-`
 cd /opt/nats/ssl
 
 curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssl_1.6.4_linux_amd64 
 
 curl https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssljson_1.6.4_linux_amd64
-`
+
 
 Your need both binaries, rename these binaries for ease of use.
 
@@ -79,7 +78,7 @@ Create the configuration files.
 
 Edit ca-config.json
 
-    `{
+{
     "signing": {
 
         "default": {
@@ -163,21 +162,20 @@ Edit ca-config.json
         }
 
     }
-    }`
+}
 
 
 # Create a NATS Server Instance
 
-   `
-    cd /opt/nats/
 
-    nano nats.conf
+cd /opt/nats/
 
-   `
+nano nats.conf
+
 
 Edit the nats.conf 
 
-    `
+
 
     port: 4222
 
@@ -245,7 +243,6 @@ Edit the nats.conf
 
     system_account: SYS
 
-    `
 
 
 
