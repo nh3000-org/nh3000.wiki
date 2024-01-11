@@ -28,6 +28,14 @@ Setup dependencies
     go mod init
     go mod tidy
 
+Edit nhauth.go
+
+cd nhauth
+code nhauth.go
+
+Examine these values very carefully, change them as per your NATS Server Setup.  Use the encryption certificates and user.
+
+
 We use the cmd pattern for go developemnt.
 
     cd cmd
@@ -46,7 +54,8 @@ cd gui
 
 go run nhgui.go
 
-There will probable be some dependencies that 
+
+Test, test and test. 
 
 
 
