@@ -68,7 +68,28 @@ Once you have Tried the Password, the configuration parameters are loaded and th
 * Logon - accept these settings and start thread to read Queue, post welcome
 * Security Erase - erase persistence on server and setup using Settings panel
 
+Logon to start the message thread and save on screen settings.
+
+Change the Password
+
+![Password Reset](https://github.com/nh3000-org/nh3000/blob/main/WepPage/4.png)
+
+* Original Password - password used to log on
+
+Try Password
+
+* New Password
+* New Password Again
+
+Change Password
+
+Once this is complete. Signoff/Signon.
+
+
+
 Test, test and test. 
+
+
 
 
 
