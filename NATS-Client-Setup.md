@@ -56,6 +56,16 @@ go run nhgui.go
 
 ![Logon](https://github.com/nh3000-org/nh3000/blob/main/WepPage/1.png)
 
+This screen provides the gateway to unlocking local file encryption, which means that the configuration parameters are encrypted on the client.  The default password is: 123456.  This should be changed upon the first use.  Change the password on the Password Reset panel.
+
+Once you have Tried the Password, the configuration parameters are loaded and these functions are unlocked:
+
+* Alias - name used to identify posts
+* URL = address of nats server IP or DNS
+* Queue - message Queue used by compartment
+* Queue Password - password used by compartment
+* Logon - accept these settings and start thread to read Queue
+* Security Erase - erase persistence on server and setup using Settings panel
 
 Test, test and test. 
 
