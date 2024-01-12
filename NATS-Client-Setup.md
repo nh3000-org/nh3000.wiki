@@ -35,6 +35,7 @@ code nhauth.go
 
 Examine these values very carefully, change them as per your NATS Server Setup.  Use the encryption certificates and user.
 
+### Take note that the pem's need to have exact line endings as "\n".  This applies to its use in a go program.
 
 We use the cmd pattern for go developemnt.
 
@@ -64,7 +65,7 @@ Once you have Tried the Password, the configuration parameters are loaded and th
 * URL = address of nats server IP or DNS
 * Queue - message Queue used by compartment
 * Queue Password - password used by compartment
-* Logon - accept these settings and start thread to read Queue
+* Logon - accept these settings and start thread to read Queue, post welcome
 * Security Erase - erase persistence on server and setup using Settings panel
 
 Test, test and test. 
@@ -76,4 +77,3 @@ Test, test and test.
 
 
 
-### Take note that the pem's need to have exact line endings as "\n".  This applies to its use in a go program.
