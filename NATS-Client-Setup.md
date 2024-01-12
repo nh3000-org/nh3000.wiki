@@ -49,11 +49,13 @@ There are 3 directories here for the functions this source code provides, they a
 
 
 
-Run the gui
+# Run the gui
 
 cd gui
 
 go run nhgui.go
+
+# Logon
 
 ![Logon](https://github.com/nh3000-org/nh3000/blob/main/WepPage/1.png)
 
@@ -70,7 +72,7 @@ Once you have Tried the Password, the configuration parameters are loaded and th
 
 Logon to start the message thread and save on screen settings.
 
-Change the Password
+# Change the Password
 
 ![Password Reset](https://github.com/nh3000-org/nh3000/blob/main/WepPage/4.png)
 
@@ -85,7 +87,44 @@ Change Password
 
 Once this is complete. Signoff/Signon.
 
+# Messages
 
+![Password Reset](https://github.com/nh3000-org/nh3000/blob/main/WepPage/7.png)
+
+Send a message:
+
+* Message for Encryption
+
+Send
+
+Receive messages:
+
+Left panel for message headers.
+
+Right panel for messages.
+
+Click on header to display message details.  There is identifying detail encoded in the message which can be used for authenticate for the validity of the message.
+
+Copy to Clipboard
+
+Use this to copy this text to the clipboard to include in other applications such as ticketing.
+
+# Enc/Dec
+
+
+![Password Reset](https://github.com/nh3000-org/nh3000/blob/main/WepPage/8.png)
+
+* 24 Character Password
+* Input
+* Output
+
+Decrypt Message
+
+Encrypt Message
+
+* Output
+
+Copy to Clipboard
 
 Test, test and test. 
 
