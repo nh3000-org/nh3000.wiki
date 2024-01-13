@@ -6,7 +6,6 @@ We use the go language for our base language.  Follow go installation instructio
 
 Test your go installation by executing `go version`
 
-
   
 # Create Environment
 
