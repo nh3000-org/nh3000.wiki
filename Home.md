@@ -72,11 +72,7 @@ Beta 3 - Add languages English (done), Spanish (done), Chinese and Japanese
 
 Version 0 - Working with fresh pull of nata.go and fyne.io to include PR's
 
-Version 1 - Patch to read certificates from memory Nats.go github [Nats.io](https://github.com/nats-io/nats.go/pull/1253)
-
-Version 1 - Patch to eliminate panic in preferences [Fyne.io](https://github.com/fyne-io/fyne/pull/4039)
-
-Version 1 - Working on All Platforms, Source Code Updated
+Version 1 - Production ready 
 
 # Typical Use Cases
 
@@ -92,7 +88,7 @@ Its not easy. There are a number of required stack elements required:
 
 * Ability to deploy your App securely
 
-# Why SNATS was created
+# Why NH3000 was created
 
 Everyone has the right to communicate without being overheard. Digital forms of communication has become the normal in this day and age.  Most people think that communications are safe because traffic to and from the server is encrypted.  This is not true!
 
@@ -104,7 +100,7 @@ Large platforms include these analytics as part of their business plan.  Whether
 
 Google just announced end-end encryption for gmail claiming data at rest cant be decrypted on their servers, but it is not in general availability yet.  This is a step forward but only applies to google users.  Once the email leaves google to say hotmail, it is plain text.
 
-SNATS is an attempt to liberate communications between parties, so that it is truly private.  These practices will make it extremely difficult to decode the messages between compartments while all compartments are served from a server.  SNATS exists in source code format to assist organizations that require private and secure communications in a compartmentalized environment.
+NH3000 is an attempt to liberate communications between parties, so that it is truly private.  These practices will make it extremely difficult to decode the messages between compartments while all compartments are served from a server.  NH3000 exists in source code format to assist organizations that require private and secure communications in a compartmentalized environment.
 
 Design considerations include:
 
@@ -169,7 +165,7 @@ Here is the top link for NATS: [NATS Connective Technology](https://nats.io/)
 
 # NATS Deployment Strategy
 
-[Deployment Summary](https://github.com/nh3000-org/snats/wiki/Deployment-Considerations)
+[Deployment Summary](https://github.com/nh3000-org/nh3000/wiki/Deployment-Considerations)
 
 NATS provides various deployment methods. Here is one we think is good. Synchronized servers with memory only persistence.  our primary synchronization server is hosted at Oracle for free. Our edge servers where messages are posted and read reside in a country of origin.Since you are in control any choice that suits requirements is acceptable.
 
@@ -187,7 +183,7 @@ A critical part of securing your server involves proper setup.  TLS is the prefe
 
 Here is a link for root certificate generation:  [Cloudfare Certificate Tool](https://github.com/cloudflare/cfssl)
 
-Follow these instructions for certificate management [TLS Certificate Management](https://github.com/nh3000-org/snats/wiki/TLS-Security-Using-CFSSL)
+Follow these instructions for certificate management [TLS Certificate Management](https://github.com/nh3000-org/nh3000/wiki/TLS-Security-Using-CFSSL)
 
      1. Create ca-config.json
      2. Create client-csr.json
@@ -397,7 +393,7 @@ For mac, windows or linux distribute a zip file for installation.
 
 Include config.json in app and provide default password that needs to be changed before proceeding.
 
-# Deployment Strategies for snats
+# Deployment Strategies for NH3000
 # Desktop Deployment
 # Mobile Deployment
 
