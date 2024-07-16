@@ -1,4 +1,4 @@
-# BETA 1
+#Version 1
 
 ## Secure your communications.
 
