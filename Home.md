@@ -113,11 +113,17 @@ Storage persistence is done in Jetstream.  All messages are encrypted on the cli
 
 Jetstream Queue - queuename
 
-                  message.queuename
+                  MESSAGES.messages
 
-                  alias.message.queuename
+                  messages.log
+                  
+                  messages.nodeuuid
+
+                  messages.info
 
 Where message represents subjects and alias represents users. 
+
+Example of nats usage
 
 15 1    * * *   root    systemctl restart nats
 
