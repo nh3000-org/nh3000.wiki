@@ -302,9 +302,22 @@ Edit the nats.conf
        publish = ">"
        subscribe = ">"
       }
+       natsevents = {
+       publish = "events>"
+      }
+       natscommands = {
+       publish = "commands>"
+      }
+       natsdevices = {
+       publish = "devices>"
+       subscribe = "devices>"
+      }
        users = [
         { user: "natsadmin",  password: "PASSWORD"},
-        { user: "natsoperator", password: "PASSWORD", permissions: $natsoperator},    
+        { user: "natsoperator", password: "PASSWORD", permissions: $natsoperator}, 
+        { user: "natsevents", password: "PASSWORD", permissions: $natsevents},
+        { user: "natscommands", password: "PASSWORD", permissions: $natcommands},
+        { user: "natsdevices", password: "PASSWORD", permissions: $natsdevices},   
         { user: "BIGPASSWORD@newhorizons3000.org"}
       ]
     }
