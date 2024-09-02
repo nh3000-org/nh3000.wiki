@@ -217,43 +217,67 @@ Here is sample config file for the MASTER server for redundancy  using Jetstream
     `
 
     port: 4222
-    debug: true
-    http_port: 8222
+#debug: true
+http_port: 8222
+#trace: true
+#trace_verbose: true
+
+tls: {
+  insecure: true
+  cert_file: "/opt/nats/ssl/server.pem"
+  key_file: "/opt/nats/ssl/server-key.pem"
+  ca_file: "/opt/nats/ssl/nh3000-ca-root.pem"
+#  insecureskipverify: true
+#  verify_and_map:   false
+}
+
+jetstream: {
+    store_dir: "/opt/nats/"
+    max_mem_store: 1G
+    max_file_store: 1G
+
+}
 
 
-    tls: {
-
-    cert_file: "/opt/client/server.pem"
-    key_file: "/opt/client/server-key.pem"
-    ca_file: "/opt/client/ca-root.pem"
-
-   }
-
-    jetstream: {
-    store_dir: "/opt/"
-    max_mem: 1G
-    max_file: 1G
-
-    }
-
-    accounts {
-	NatsOperator : {
-              jetstream {
-                  maxmem: 512M
-                  maxfiles: 1g
-                  max_streams: 10
-                  max_consumers: 100
-              }
-        }
-    }
 authorization {
+  natsoperator = {
+   publish = ">"
+   subscribe = ">"
+  }
+  natsevents = {
+   publish = "events.*"
+   subscribe = "events.*"
+   }
+  natscommands = {
+   publish = "commands.*"
+   subscribe = "authorizations.*"
+   }
+  natsdevices = {
+   publish = "devices.>"
+   subscribe = "devices.*"
+  }
+  natsauthorizations = {
+   publish = "authorizations.>"
+   subscribe = "authorizations.*"
+  }
   users = [
-    { user: nh1,  password: ptrtrtrtrtnh1},
-
-    { user: "uufoilsfiuiujsdf@newhorizons3000.org"}
+    { user: "natsadmin",  password: "hjscr44iod"},
+    { user: "natsoperator", password: "hjscr44iod", permissions: $natsoperator},    
+    { user: "natsevents", password: "PASSWORD", permissions: $natsevents},
+    { user: "natscommands", password: "PASSWORD", permissions: $natscommands},
+    { user: "natsdevices", password: "PASSWORD", permissions: $natsdevices},
+    { user: "natsauthorizations", password: "PASSWORD", permissions: $natsauthorizations},
+    { user: "uufoilsjkdsjfksdfiuiujsdf@newhorizons3000.org"}
   ]
 }
 
+accounts: {
+ SYS: {users: [
+            { user: "myadmin", password: "hjscr44iod" }
+        ]
+    },
+}
+system_account: SYS
 
     ` 
 
