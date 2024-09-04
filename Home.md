@@ -215,8 +215,7 @@ Use a binary or create your own by compiling for a specific platform and archite
 Here is sample config file for the MASTER server for redundancy  using Jetstream.
 
     `
-
-    port: 4222
+port: 4222
 #debug: true
 http_port: 8222
 #trace: true
@@ -240,33 +239,85 @@ jetstream: {
 
 
 authorization {
-  natsoperator = {
-   publish = ">"
-   subscribe = ">"
-  }
-  natsevents = {
-   publish = "events.*"
-   subscribe = "events.*"
-   }
-  natscommands = {
-   publish = "commands.*"
-   subscribe = "authorizations.*"
-   }
-  natsdevices = {
-   publish = "devices.>"
-   subscribe = "devices.*"
-  }
-  natsauthorizations = {
-   publish = "authorizations.>"
-   subscribe = "authorizations.*"
-  }
+
   users = [
-    { user: "natsadmin",  password: "hjscr44iod"},
-    { user: "natsoperator", password: "hjscr44iod", permissions: $natsoperator},    
-    { user: "natsevents", password: "PASSWORD", permissions: $natsevents},
-    { user: "natscommands", password: "PASSWORD", permissions: $natscommands},
-    { user: "natsdevices", password: "PASSWORD", permissions: $natsdevices},
-    { user: "natsauthorizations", password: "PASSWORD", permissions: $natsauthorizations},
+      {
+        user: "natsadmin",
+        password: "hjscr44iod",
+        permissions: {
+          pub: {
+            allow: [">"]
+          },
+          sub: {
+            allow: [">"]
+          },
+        }
+      },
+    
+      {
+        user: "natsoperator",
+        password: "hjscr44iod",
+        permissions: {
+          pub: {
+            allow: [">"]
+          },
+          sub: {
+            allow: [">"]
+          },
+        }
+      },
+
+         {
+        user: "natsevents",
+        password: "PASSWORD",
+        permissions: {
+          pub: {
+            allow: [">"]
+          },
+          sub: {
+            allow: [">"]
+          },
+        }
+      },
+
+      {
+        user: "natscommands",
+        password: "PASSWORD",
+        permissions: {
+          pub: {
+            allow: [">"]
+          },
+          sub: {
+            allow: [">"]
+          },
+        }
+      },
+
+      {
+        user: "natsdevices",
+        password: "PASSWORD",
+        permissions: {
+          pub: {
+            allow: [">"]
+          },
+          sub: {
+            allow: [">"]
+          },
+        }
+      },
+
+      {
+        user: "natsauthorizations",
+        password: "PASSWORD",
+        permissions: {
+          pub: {
+            allow: [">"]
+          },
+          sub: {
+            allow: [">"]
+          },
+        }
+      },
     { user: "uufoilsjkdsjfksdfiuiujsdf@newhorizons3000.org"}
   ]
 }
@@ -277,79 +328,8 @@ accounts: {
         ]
     },
 }
-system_account: SYS
+ 
 
-    ` 
-
-Start the MASTER server:
-
-    `
-    #!/bin/sh
-    /opt/nats-server/nats-server -D   -js -c /opt/nats-server/nats.conf
-
-     #!/bin/sh
-     pwd
-     /opt/nats-cli/cli/nats -s 192.168.0.164 --tlsca=/opt/nats-server/ssl/ca.pem  consumer delete Announcements MONITOR 
-     /opt/nats-cli/cli/nats -s 192.168.0.164 --tlsca=/opt/nats-server/ssl/ca.pem stream delete Announcements
-     /opt/nats-cli/cli/nats -s 192.168.0.164 --tlsca=/opt/nats-server/ssl/ca.pem stream add Announcements --subjects "Announcements.*" --ack --max-msgs=-1 --max-bytes=-1 --max-age=1y --storage file --retention limits --max-msg-size=-1 --discard=old
-     /opt/nats-cli/cli/nats -s 192.168.0.164 --tlsca=/opt/nats-server/ssl/ca.pem  consumer add Announcements MONITOR --filter '' --ack none --target monitor.Announcements --deliver last --replay instant
-     /opt/nats-cli/cli/nats -s 192.168.0.164 --tlsca=/opt/nats-server/ssl/ca.pem  consumer info
-     /opt/nats-cli/cli/nats -s 192.168.0.164 --tlsca=/opt/nats-server/ssl/ca.pem  stream info
-    .
-
-
- Here is a NATS configuration for a NODE server to publish and subscribe:
-
-    `# NODE NATS Server TLS Configuration
-     #listen ['0.0.0.0:4222', '[::1]:4222' ]
-     server_name: nats.xxxx.org
-     debug: true
-     port: 4222
-     https_port: 8222
-     tls: {
-         cert_file: "/opt/nats-server/ssl/server.pem"
-         key_file: "/opt/nats-server/ssl/server-key.pem"
-         #    insecure: true
-         verify_and_map: false
-         timeout: 2
-     }
-
-     jetstream: {
-         store_dir: "/opt/nats-server/storage"
-         max_mem: 1G
-         max_file: 1G
-     }
-     authorization {
-        users = [
-            { user: hkhjds88sfhjjhjkiikjhsdf87ew098,  password: nnhfnhhnkxzseolikjkkj45},
-            { user: "uufoilsjkdsjfksdfiuiujsdf@newhorizons3000.org"}
-        ]
-     }
-
-     accounts: {
-        SYS: {
-            users: [
-                { user: NatsOperator, password: anothersecuritycode }
-            ]
-        },
-    }
-
-    system_account: SYS
-
-
-    cluster {
-        name: NHCluster
-        listen: 0.0.0.0:5222
-        authorization {
-        user: MyUserName
-        password: MyUserPassword
-        timeout 0.5
-    }
-    routes = [
-        nats-route://MyUserName:MyUserPassword@masteripaddress:5222
-    ]
-
-    }
 `
 
 Start the NODE server:
