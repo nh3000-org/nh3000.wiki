@@ -12,6 +12,7 @@ Setup NATS server and client authentication using self signed certificate.
 
 First setup the Certificate Authority for signing the server and client requests.
 ## Edit ca-rootjson
+    `
 {
     "signing": {
         "default": {
@@ -56,7 +57,7 @@ First setup the Certificate Authority for signing the server and client requests
         }
     }
 }
-
+    `
 
 ## Edit ca-config.json
 
