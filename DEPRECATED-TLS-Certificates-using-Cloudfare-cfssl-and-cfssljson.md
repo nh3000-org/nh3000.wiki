@@ -11,6 +11,52 @@ Install these in the same directory where the certificates are going to be store
 Setup NATS server and client authentication using self signed certificate.
 
 First setup the Certificate Authority for signing the server and client requests.
+## Edit ca-rootjson
+{
+    "signing": {
+        "default": {
+            "expiry": "262800h"
+        },
+        "profiles": {
+            "intermediate-ca": {
+                "expiry": "262800h",
+                "ca_constraint": {
+                   "is_ca": true,
+                   "max_path_len":0
+                },
+                "usages": [
+                    "digital signature",
+                    "signing",
+                    "key encipherment",
+                    "cert sign",
+                    "crl sign",
+                    "server auth",
+                    "client auth"
+                ]
+            },
+            "server": {
+                "expiry": "262800h",
+                "usages": [
+                    "signing",
+                    "key encipherment",
+                    "client auth",
+                    "digital signing",
+                    "server auth"
+                ]
+            },
+            "client": {
+                "expiry": "262800h",
+                "usages": [
+                    "signing",
+                    "digital signing",
+                    "key encipherment",
+                    "client auth"
+                ]
+            }
+        }
+    }
+}
+
 
 ## Edit ca-config.json
 
